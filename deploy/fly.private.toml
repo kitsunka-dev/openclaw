@@ -17,6 +17,9 @@ dockerfile = "Dockerfile"
 
 [env]
 NODE_ENV = "production"
+# Run the host in UTC so logs, state, and timers match across servers.
+# Set agents.defaults.userTimezone for the agent clock and pass --tz on cron jobs.
+TZ = "UTC"
 OPENCLAW_PREFER_PNPM = "1"
 OPENCLAW_STATE_DIR = "/data"
 NODE_OPTIONS = "--max-old-space-size=1536"

@@ -40,6 +40,23 @@ separate 12-hour or 24-hour config setting.
 
 For provider examples and elapsed-time formatting, see [Date & Time](/date-time).
 
+## Recommended server setup
+
+Keep the host clock and the user's clock separate:
+
+1. **Run servers in UTC.** Set `TZ=UTC` on the host, or `OPENCLAW_TZ=UTC` for Docker setup (the compose default). Logs, state, and timers then line up across servers and never shift for daylight saving time. The bundled Fly.io and Render templates set `TZ=UTC`.
+2. **Set `agents.defaults.userTimezone`** to the user's IANA zone so the agent knows the user's local date and time:
+
+   ```bash
+   openclaw config set agents.defaults.userTimezone Europe/Kyiv
+   ```
+
+3. **Always pass `--tz` to cron jobs.** Pick the zone by what the job is for:
+   - Maintenance jobs (backups, cleanup, sync) can run in UTC: `--tz UTC`.
+   - User-facing jobs (a 9:00 morning report, reminders) use the user's zone: `--tz Europe/Kyiv`. In UTC, `0 7 * * *` fires at 9:00 Kyiv time in winter but at 10:00 in summer.
+
+With an explicit `--tz` on every job, the host timezone no longer affects schedules. See [Cron schedules](/automation/cron-jobs/schedules).
+
 ## Related
 
 - [Date & Time](/date-time) - full envelope/tool/prompt behavior and examples.

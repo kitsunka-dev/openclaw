@@ -9,6 +9,9 @@ dockerfile = "Dockerfile"
 
 [env]
 NODE_ENV = "production"
+# Run the host in UTC so logs, state, and timers match across servers.
+# Set agents.defaults.userTimezone for the agent clock and pass --tz on cron jobs.
+TZ = "UTC"
 # Fly uses x86, but keep this for consistency
 OPENCLAW_PREFER_PNPM = "1"
 OPENCLAW_STATE_DIR = "/data"

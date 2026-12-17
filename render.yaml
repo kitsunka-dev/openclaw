@@ -9,6 +9,10 @@ services:
     dockerCommand: node openclaw.mjs gateway --allow-unconfigured
     healthCheckPath: /startupz
     envVars:
+      # Run the host in UTC; set agents.defaults.userTimezone and cron --tz
+      # for user-local schedules.
+      - key: TZ
+        value: UTC
       - key: OPENCLAW_GATEWAY_PORT
         value: "8080"
       - key: OPENCLAW_STATE_DIR
